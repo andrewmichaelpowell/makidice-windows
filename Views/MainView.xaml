@@ -1,6 +1,7 @@
 <UserControl x:Class="MakiDice.Views.MainView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l10n="clr-namespace:MakiDice.Localization">
     <Grid Margin="16,0,16,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
@@ -14,8 +15,8 @@
                    Text=""
                    FontSize="34"
                    Foreground="{DynamicResource LabelBrush}"
-                   HorizontalAlignment="Stretch"
-                   TextAlignment="Right"
+                   HorizontalAlignment="Right"
+                   FlowDirection="LeftToRight"
                    TextTrimming="CharacterEllipsis"
                    Margin="0,0,0,8" />
 
@@ -45,13 +46,13 @@
             <UniformGrid Columns="3">
                 <Button Click="Clear_Click" Margin="4" Style="{StaticResource DiceButtonStyle}"
                         Background="{StaticResource OrangeBrush}" Foreground="White"
-                        Content="Clear" />
+                        Content="{x:Static l10n:Strings.Clear}" />
                 <Button Tag="100" Click="QuickRoll_Click" Margin="4" Style="{StaticResource DiceButtonStyle}"
                         Background="{DynamicResource SecondaryBackgroundBrush}" Foreground="{DynamicResource LabelBrush}"
                         Content="1d100" />
                 <Button Click="Roll_Click" Margin="4" Style="{StaticResource DiceButtonStyle}"
                         Background="{StaticResource OrangeBrush}" Foreground="White"
-                        Content="Roll" />
+                        Content="{x:Static l10n:Strings.Roll}" />
             </UniformGrid>
         </StackPanel>
 
@@ -99,7 +100,7 @@
                         Content="0" />
                 <Button Click="Backspace_Click" Margin="4" Style="{StaticResource DiceButtonStyle}"
                         Background="{StaticResource OrangeBrush}" Foreground="White"
-                        AutomationProperties.Name="Delete">
+                        AutomationProperties.Name="{x:Static l10n:Strings.Delete}">
                     <!-- The Backspace glyph from Windows' own icon font. -->
                     <TextBlock Text="&#xE750;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="24" />
                 </Button>
